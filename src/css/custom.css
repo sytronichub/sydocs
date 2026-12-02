@@ -29,19 +29,30 @@ article table {
 }
 
 /* ------------------------------------------------------------------
-   品牌 lockup：与主站页头同一套数值
-   主站：<a class="flex items-center gap-2"> + img 32px/radius 9px
-         + .brand-header .brand-wordmark { height: 18px }（≤640px 时 16px）
+   品牌 lockup：与主站页头同一套数值（32px 圆角图标 + 18px 文字 SVG）
+   注意：它是 <a>，默认会继承链接色（品牌绿），这里强制回到正文色；
+   同时让整条和右侧导航项在同一水平线上居中。
    ------------------------------------------------------------------ */
+/* 让导航条整行垂直居中（不用 :has()，压缩器不认） */
+.navbar__items {
+  align-items: center;
+}
+
 .brand-lockup {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  height: 32px;
   flex-shrink: 0;
+  /* 文字 logo 必须是正文色，不能继承链接的品牌绿 */
+  color: var(--ifm-font-color-base);
   text-decoration: none;
 }
 
-.brand-lockup:hover {
+.brand-lockup:hover,
+.brand-lockup:focus {
+  /* 文字 logo 必须是正文色，不能继承链接的品牌绿 */
+  color: var(--ifm-font-color-base);
   text-decoration: none;
 }
 
@@ -56,7 +67,7 @@ article table {
 .brand-wordmark {
   display: inline-flex;
   align-items: center;
-  color: var(--ifm-navbar-link-color);
+  color: inherit;
 }
 
 .brand-wordmark svg {

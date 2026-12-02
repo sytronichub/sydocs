@@ -1,0 +1,18 @@
+{
+  "item.label.API 开发文档": {
+    "message": "Documentation API",
+    "description": "Navbar item: API 开发文档"
+  },
+  "item.label.帮助中心": {
+    "message": "Centre d'aide",
+    "description": "Navbar item: 帮助中心"
+  },
+  "item.label.开发者控制台": {
+    "message": "Console développeur",
+    "description": "Navbar item: 开发者控制台"
+  },
+  "item.label.返回主站": {
+    "message": "Site principal",
+    "description": "Navbar item: 返回主站"
+  }
+}

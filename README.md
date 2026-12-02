@@ -1,31 +1,55 @@
 # sydocs
 
-Sytronic Hub 文档站源码（Docusaurus），通过 **GitHub Pages** 发布。
+Sytronic Hub 文档站源码（Docusaurus 3），通过 **GitHub Pages** 发布到
+<https://docs.sytronichub.com/>。
 
-- 站点：https://docs.sytronichub.com/
-- 内容：`docs/`（API 文档 + 帮助中心）
-- 本地预览：`npm ci && npm run start`
-- 构建：`npm ci && npm run build`（自定义域名根路径 `/`）
+## 内容
 
-## 发布方式
+- `docs/api/`：面向开发者的 API 开发文档
+- `docs/help/`：帮助中心（侧边栏按分类自动生成）
+- `i18n/`：多语言文案（zh-Hant / en / ja / ko / fr / de）
+- `scripts/`：导出、繁转与机器翻译辅助脚本
+- `static/`：品牌图与静态资源
 
-当前 Pages 使用 **`gh-pages` 分支**（仓库 Settings → Pages），`main` 只放源码。
-修改文档后：
+文档正文由主仓库 `sytronichub` 的 `python manage.py export_docs` 导出后同步到这里。
+
+## 本地预览
+
+```bash
+npm ci
+npm run start
+```
+
+## 构建
 
 ```bash
 npm ci
 npm run build
-touch build/.nojekyll
-# 把 build/ 内容更新到 gh-pages 分支后 push
 ```
 
-> 本仓库初始化时使用的 GitHub token 没有 `workflow` scope，所以暂未加入
-> `.github/workflows/pages.yml`。如果以后补上 workflow，可把 Pages 的
-> Source 改成 “GitHub Actions”，实现 push `main` 自动发布。
+默认 `baseUrl` 为 `/`，站点为 `https://docs.sytronichub.com`（自定义域名根路径）。
 
-## 注意
+如果以后改回项目页 `sytronichub.github.io/sydocs/`：
 
-- `baseUrl` 当前是 `/`（自定义域名 `docs.sytronichub.com`）。
-- 如果以后改回项目页 `sytronichub.github.io/sydocs/`，把 `baseUrl` 改成 `/sydocs/`
-  并设置 `DOCS_BASE_URL=/sydocs/`。
-- 文档正文由主仓库的 `python manage.py export_docs` 导出后同步到这里。
+```bash
+DOCS_BASE_URL=/sydocs/ DOCS_SITE_ORIGIN=https://sytronichub.github.io npm run build
+```
+
+## 发布
+
+- `main`：源码
+- `gh-pages`：构建产物（GitHub Pages 的发布分支，仓库 Settings → Pages 指向该分支）
+- `gh-pages` 根目录保留 `CNAME`（`docs.sytronichub.com`）与 `.nojekyll`
+
+更新文档后的发布步骤：
+
+```bash
+npm ci
+npm run build
+# 把 build/ 的内容同步到 gh-pages 分支（保留 CNAME、.nojekyll）
+git push origin main gh-pages
+```
+
+> 初始化仓库时使用的 token 没有 `workflow` scope，所以暂未加入
+> `.github/workflows/pages.yml`。以后换上带该权限的 token，可把 Pages 的
+> Source 改成 “GitHub Actions”，实现 push `main` 自动构建发布。

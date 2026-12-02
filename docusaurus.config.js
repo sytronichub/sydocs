@@ -31,16 +31,17 @@ const brandLockup = [
 const config = {
   title: 'Sytronic Hub 文档',
   tagline: 'API 开发文档与帮助中心',
+  // 与主站同一份 favicon（static/images/favicon.ico）
+  favicon: 'img/favicon.ico',
 
   // 两个部署目标共用一个配置：
   //   docs 子域：baseUrl '/'（默认）
   //   主站托管：baseUrl '/docs/'（用 scripts/build-main-docs.cjs 构建）
-  // GitHub Pages 项目站：/sydocs/；以后切自定义域名时把 baseUrl 改回 '/'。
   url: process.env.DOCS_SITE_ORIGIN || 'https://docs.sytronichub.com',
   baseUrl: process.env.DOCS_BASE_URL || '/',
 
   organizationName: 'sytronichub',
-  projectName: 'sydocs',
+  projectName: 'syhub',
 
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
@@ -51,8 +52,30 @@ const config = {
 
   i18n: {
     defaultLocale: 'zh-Hans',
-    locales: ['zh-Hans'],
+    locales: ['zh-Hans', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de'],
+    localeConfigs: {
+      'zh-Hans': { label: '简体中文', direction: 'ltr' },
+      'zh-Hant': { label: '繁體中文', direction: 'ltr' },
+      en: { label: 'English', direction: 'ltr' },
+      ja: { label: '日本語', direction: 'ltr' },
+      ko: { label: '한국어', direction: 'ltr' },
+      fr: { label: 'Français', direction: 'ltr' },
+      de: { label: 'Deutsch', direction: 'ltr' },
+    },
   },
+
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        hashed: true,
+        language: ['zh', 'en', 'ja'],
+        docsRouteBasePath: '/',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+      },
+    ],
+  ],
 
   presets: [
     [
@@ -86,7 +109,11 @@ const config = {
           { to: '/api/overview', label: 'API 开发文档', position: 'left' },
           { to: '/help', label: '帮助中心', position: 'left' },
           {
-            href: 'https://www.sytronichub.com/developer/',
+            type: 'localeDropdown',
+            position: 'right',
+          },
+          {
+            href: 'https://developer.sytronichub.com',
             label: '开发者控制台',
             position: 'right',
           },

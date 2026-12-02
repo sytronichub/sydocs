@@ -1,0 +1,62 @@
+{
+  "link.title.文档": {
+    "message": "Documentation",
+    "description": "Footer section: 文档"
+  },
+  "link.item.label.文档": {
+    "message": "Documentation",
+    "description": "Footer link: 文档"
+  },
+  "link.title.相关站点": {
+    "message": "Sites liés",
+    "description": "Footer section: 相关站点"
+  },
+  "link.item.label.相关站点": {
+    "message": "Sites liés",
+    "description": "Footer link: 相关站点"
+  },
+  "link.title.API 开发文档": {
+    "message": "Documentation API",
+    "description": "Footer section: API 开发文档"
+  },
+  "link.item.label.API 开发文档": {
+    "message": "Documentation API",
+    "description": "Footer link: API 开发文档"
+  },
+  "link.title.帮助中心": {
+    "message": "Centre d'aide",
+    "description": "Footer section: 帮助中心"
+  },
+  "link.item.label.帮助中心": {
+    "message": "Centre d'aide",
+    "description": "Footer link: 帮助中心"
+  },
+  "link.title.主站": {
+    "message": "Site principal",
+    "description": "Footer section: 主站"
+  },
+  "link.item.label.主站": {
+    "message": "Site principal",
+    "description": "Footer link: 主站"
+  },
+  "link.title.创作中心": {
+    "message": "Espace créateur",
+    "description": "Footer section: 创作中心"
+  },
+  "link.item.label.创作中心": {
+    "message": "Espace créateur",
+    "description": "Footer link: 创作中心"
+  },
+  "link.title.账号中心": {
+    "message": "Centre de compte",
+    "description": "Footer section: 账号中心"
+  },
+  "link.item.label.账号中心": {
+    "message": "Centre de compte",
+    "description": "Footer link: 账号中心"
+  },
+  "copyright": {
+    "message": "© {year} Sytronic Hub",
+    "description": "Footer copyright"
+  }
+}

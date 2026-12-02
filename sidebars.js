@@ -11,6 +11,7 @@ const sidebars = {
         'api/auth',
         'api/endpoints',
         'api/errors',
+        'api/error-codes',
         'api/examples',
       ],
     },
