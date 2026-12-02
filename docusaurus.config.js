@@ -36,8 +36,8 @@ const config = {
   //   docs 子域：baseUrl '/'（默认）
   //   主站托管：baseUrl '/docs/'（用 scripts/build-main-docs.cjs 构建）
   // GitHub Pages 项目站：/sydocs/；以后切自定义域名时把 baseUrl 改回 '/'。
-  url: process.env.DOCS_SITE_ORIGIN || 'https://sytronichub.github.io',
-  baseUrl: process.env.DOCS_BASE_URL || '/sydocs/',
+  url: process.env.DOCS_SITE_ORIGIN || 'https://docs.sytronichub.com',
+  baseUrl: process.env.DOCS_BASE_URL || '/',
 
   organizationName: 'sytronichub',
   projectName: 'sydocs',
