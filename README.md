@@ -2,10 +2,10 @@
 
 Sytronic Hub 文档站源码（Docusaurus），通过 **GitHub Pages** 发布。
 
-- 站点：https://sytronichub.github.io/sydocs/
+- 站点：https://docs.sytronichub.com/
 - 内容：`docs/`（API 文档 + 帮助中心）
 - 本地预览：`npm ci && npm run start`
-- 构建：`npm ci && DOCS_BASE_URL=/sydocs/ DOCS_SITE_ORIGIN=https://sytronichub.github.io npm run build`
+- 构建：`npm ci && npm run build`（自定义域名根路径 `/`）
 
 ## 发布方式
 
@@ -14,7 +14,7 @@ Sytronic Hub 文档站源码（Docusaurus），通过 **GitHub Pages** 发布。
 
 ```bash
 npm ci
-DOCS_BASE_URL=/sydocs/ DOCS_SITE_ORIGIN=https://sytronichub.github.io npm run build
+npm run build
 touch build/.nojekyll
 # 把 build/ 内容更新到 gh-pages 分支后 push
 ```
@@ -25,7 +25,7 @@ touch build/.nojekyll
 
 ## 注意
 
-- `baseUrl` 与构建命令里的 `DOCS_BASE_URL` 必须一致（当前 `/sydocs/`）。
-- 如果以后绑定 `docs.sytronichub.com` 自定义域名，需要把 `baseUrl` 改回 `/`，
-  并在仓库 Pages 设置里填写 Custom domain。
+- `baseUrl` 当前是 `/`（自定义域名 `docs.sytronichub.com`）。
+- 如果以后改回项目页 `sytronichub.github.io/sydocs/`，把 `baseUrl` 改成 `/sydocs/`
+  并设置 `DOCS_BASE_URL=/sydocs/`。
 - 文档正文由主仓库的 `python manage.py export_docs` 导出后同步到这里。
