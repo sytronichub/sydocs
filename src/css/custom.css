@@ -1,0 +1,72 @@
+/**
+ * Sytronic Hub 文档站：主色对齐主站品牌绿。
+ */
+:root {
+  --ifm-color-primary: #3fa45b;
+  --ifm-color-primary-dark: #398f52;
+  --ifm-color-primary-darker: #368749;
+  --ifm-color-primary-darkest: #2c6f3c;
+  --ifm-color-primary-light: #4bb367;
+  --ifm-color-primary-lighter: #55b870;
+  --ifm-color-primary-lightest: #74c68a;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #7dc271;
+  --ifm-color-primary-dark: #68b85b;
+  --ifm-color-primary-darker: #5db350;
+  --ifm-color-primary-darkest: #47963b;
+  --ifm-color-primary-light: #92cc87;
+  --ifm-color-primary-lighter: #9dd193;
+  --ifm-color-primary-lightest: #bde0b6;
+}
+
+article table {
+  display: table;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------
+   品牌 lockup：与主站页头同一套数值
+   主站：<a class="flex items-center gap-2"> + img 32px/radius 9px
+         + .brand-header .brand-wordmark { height: 18px }（≤640px 时 16px）
+   ------------------------------------------------------------------ */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-lockup:hover {
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ifm-navbar-link-color);
+}
+
+.brand-wordmark svg {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .brand-wordmark svg {
+    height: 16px;
+  }
+}
